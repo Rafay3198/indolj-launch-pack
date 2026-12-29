@@ -1,0 +1,11 @@
+#!/bin/sh
+first=$(head -n 1 "$1")
+case "$first" in Merge\ *|Revert\ *|fixup!*|squash!*) exit 0 ;; esac
+if ! echo "$first" | grep -Eq '^(feat|fix|docs|refactor|test|chore|style|perf|build|ci|revert)(\([a-z0-9-]+\))?!?: .*[^.]$'; then
+  echo "Commit message must look like 'feat: add footer slider', without a final full stop. See CONTRIBUTING.md." >&2
+  exit 1
+fi
+if [ "${#first}" -gt 72 ]; then
+  echo "The first line has ${#first} characters; the limit is 72." >&2
+  exit 1
+fi

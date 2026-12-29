@@ -1,0 +1,14 @@
+node_modules
+dist
+test-results
+playwright-report
+tests/output
+*.log
+.DS_Store
+.vite
+
+# Secrets never belong in this repository
+.env
+.env.*
+!.env.example
+*.pem
